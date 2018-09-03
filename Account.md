@@ -15,6 +15,10 @@
 * [账户信息](#SectionInfo)
   * [获取账户信息](#AccountInfo)
   * [修改账户信息](#AccountEdit)
+* [密码重置与修改](#SectionPassword)
+  * [发送重置密码的验证码](#ResetSMS)
+  * [重置密码](#ResetPassword)
+  * [修改密码](#ChangePassword)
 
 ## <a name="SectionLogin"></a>登录注册
 
@@ -60,7 +64,7 @@
 
 * mobile，字符串，手机号码
 * code，字符串，短信验证码
-* password，字符串，密码，长度 8-20 位
+* password，[处理过的密码字符串](Home#SectionTypePassword)，密码，长度至少 8 位
 * name，字符串，昵称
 * sex，整型 0-2，0 男，1 女，2 保密
 
@@ -92,6 +96,7 @@
 错误码：
 
 * 1102 用户未注册
+* 1105 手机与验证码不匹配
 
 [:up:](#top)
 
@@ -102,7 +107,7 @@
 无需权限验证，参数：
 
 * mobile，字符串，手机号码
-* password，字符串，用户密码
+* password，[处理过的密码字符串](Home#SectionTypePassword)，用户密码
 
 返回用户基本信息和 token
 
@@ -117,6 +122,7 @@
 错误码：
 
 * 1102 用户未注册
+* 1104 账号与密码不匹配
 
 [:up:](#top)
 
@@ -167,3 +173,40 @@
 <!-- 像类似的修改接口，最好都返回修改后的模型 -->
 
 [:up:](#top)
+
+## <a name="SectionPassword"></a>密码重置与修改
+
+### <a name="ResetSMS"></a>发送重置密码的验证码
+
+> POST /api/password/reset/send
+
+无需权限验证，参数：
+
+* mobile，字符串，手机号码
+
+返回[成功或失败](Home#response_success)
+
+错误码：
+
+* 1010 刚刚发送，请用户稍后再试
+* 1011 触发频次限制
+
+### <a name="ResetPassword"></a>重置密码
+
+> POST /api/password/reset
+
+无需权限验证，参数：
+
+* mobile，字符串，手机号码
+* code，字符串，短信验证码
+
+返回[成功或失败](Home#response_success)
+
+### <a name="ChangePassword"></a>修改密码
+
+> POST /api/password/change
+
+参数：
+
+* password，[处理过的密码字符串](Home#SectionTypePassword)，新密码
+* old_password，[处理过的密码字符串](Home#SectionTypePassword)，之前的密码
