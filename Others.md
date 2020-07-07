@@ -19,7 +19,7 @@
 
 ```json
 {
-    "url": "https://example.com/upload/image/12269C60A050E4C00068"
+  "url": "https://example.com/upload/image/12269C60A050E4C00068"
 }
 ```
 

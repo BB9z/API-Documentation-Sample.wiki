@@ -2,8 +2,13 @@
 
 <!-- markdownlint-disable MD033 inline html -->
 
-* 正式服务器地址： https://example.com
-* 测试服务器地址： https://xxx.demo.example.com
+<!-- 后台开发安全备忘：
+1. 务必检查 API 输入，谨防注入
+
+-->
+
+* 正式服务器地址： <https://api.example.com>
+* 测试服务器地址： <https://api.demo.example.com>
 
 <!-- 以下是接口概述 -->
 
@@ -17,9 +22,11 @@
 
 ## 鉴权
 
-如非特殊说明，接口请求时需要客户端在 HTTP header 中通过 `Authorization` 字段带上 token，格式为：
+接口请求时需要客户端在 HTTP header 中通过 `Authorization` 字段带上 token，格式为：
 
 > Authorization: ___token___
+
+声明**无需权限验证**的接口不需要带 token。
 
 ## 响应
 
@@ -27,20 +34,20 @@
 
 ```json
 {
-    "code": 0,
-    "data": {
-        "seller_id": "1",
-        "goods_id": "1",
-        "goods_name": "跑鞋",
-        "goods_inventory": 1000,
-        "add_time": "2016-01-23 14:28:04",
-        "goods_describe": "New Balance 余文乐同款",
-        "goods_tag": "顺分包邮,s明星同款",
-        "goods_price": 260,
-        "goods_sales": 150,
-        "goods_models": [SKUEntity],
-        "goods_cover": ImageEntity
-    }
+  "code": 0,
+  "data": {
+    "id": "1",
+    "goods_id": "1",
+    "goods_name": "跑鞋",
+    "goods_inventory": 1000,
+    "add_time": "2016-01-23T14:28:04Z",
+    "goods_describe": "New Balance 余文乐同款",
+    "goods_tag": "顺分包邮,s明星同款",
+    "goods_price": 260,
+    "goods_sales": 150,
+    "goods_models": [SKUEntity],
+    "goods_cover": ImageEntity
+  }
 }
 ```
 
@@ -48,13 +55,13 @@
 
 ```json
 {
-    "code": 1000,
-    "error": "错误信息"
+  "code": 1000,
+  "error": "错误信息"
 }
 ```
 
 <!-- 
-响应体里无需重复添加 HTTP 状态码；
+响应体里不要重复添加 HTTP 状态码；
 状态码尽量按标准的意义返回；
 code 建议 1000 起，以便与 HTTP 状态码区分。
 -->
@@ -63,28 +70,12 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 
 * 1003，token 无效，需要用户重新登入
 
-## <a name="response_success"></a>响应：成功或失败
+### <a name="response_success"></a>响应：成功或失败
 
 <!-- 这样的接口可能有多个，你可以添加一个链接过来，免于重复说明 -->
 <!-- 模版：返回[成功或失败](Home#response_success) -->
 
-有些操作的 API 只需返回是否成功的结果，此时成功返回 `true`：
-
-```json
-{
-    "data": true
-}
-```
-
-失败返回 `false`，错误信息是可选的：
-
-```json
-{
-    "data": false,
-    "code": 1000,
-    "error": "可选的错误信息"
-}
-```
+有些操作的 API 只需返回是否成功的结果，通过返回的 code 区分即可，0 成功，非 0 失败，这种情况错误是可选的。
 
 ## <a name="page"></a>分页请求
 
@@ -96,7 +87,7 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 * page，从 1 开始
 * page_size，分页大小，默认 10
 
-注意：请求的分页参数请必须通过 URL 参数传递，不能在 body 中。
+注意：请求的分页参数需通过 URL 参数传递，不能在 body 中。
 <!-- 一般分页的都是 GET 请求，可以不注这段。如果确实需要用 POST 在 body 中用 JSON 把参数传进来，请标记参数类型是整型还是字符串 -->
 
 ## <a name="SectionDataType"></a>特殊数据的格式
@@ -109,7 +100,7 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 
 ### <a name="SectionTypeID"></a>ID 编号
 
-App 中注意要使用长整型（64位或更高）解析、保存。
+对于整型 ID，App 中注意要使用长整型（64位或更高）解析、保存。
 
 ### <a name="SectionTypePassword"></a>密码
 
