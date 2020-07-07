@@ -8,13 +8,14 @@
 * [登录注册](#SectionLogin)
   * [通过手机登录注册发送验证码](#SignInUpSend)
   * [通过手机登录注册](#SignInUp)
+  * [手机登录发送验证码](#LoginMobileCode)
   * [手机验证码登录](#LoginMobile)
   * [密码登录](#LoginPassword)
   * [注册验证发送](#RegisterCode)
   * [注册](#Register)
   * [登录并刷新 token](#LoginToken)
 * [账户信息](#SectionInfo)
-  * [获取账户信息](#AccountEntity)
+  * [获取账户信息](#AccountInfo)
   * [修改账户信息](#AccountEdit)
 * [密码重置与修改](#SectionPassword)
   * [重置密码前发送验证码](#OTACSend)
@@ -63,6 +64,18 @@
 * info，[用户信息](Entity#AccountEntity)
 * is_new，布尔值，是否是新注册用户
 * token，字符串，认证令牌
+
+[:up:](#top)
+
+### <a name="LoginMobileCode"></a>手机登录发送验证码
+
+> POST /account/login/mobile/code
+
+无需权限验证，参数：
+
+* mobile，字符串，手机号码
+
+返回[成功或失败](Home#response_success)
 
 [:up:](#top)
 
@@ -156,6 +169,20 @@
 
 手机号、邮箱有一个即可。
 
+返回：
+
+```json
+{
+  "info": AccountEntity,
+  "is_new": true,
+  "token": "eyJzdWIiOjMsImlzcyI6Imh0dHA6Ly96aGV"
+}
+```
+
+* info，[用户信息](Entity#AccountEntity)
+* is_new，布尔值，是否是新注册用户
+* token，字符串，认证令牌
+
 错误码：
 
 * 1103 用户已注册
@@ -176,7 +203,7 @@
 
 ## <a name="SectionInfo"></a>账户信息
 
-### <a name="AccountEntity"></a>获取账户信息
+### <a name="AccountInfo"></a>获取账户信息
 
 > GET /account/info
 
