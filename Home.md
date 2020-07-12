@@ -7,12 +7,33 @@
 
 -->
 
+## <a name="top"></a>目录
+
+* 接口概述
+  * [地址](#api-root)
+  * [格式与编码](#content-type)
+  * [鉴权](#authorization)
+  * [响应](#response)
+  * [分页请求](#page)
+  * [特殊数据的格式](#SectionDataType)
+    * [日期](#SectionTypeDate)
+    * [ID 编号](#SectionTypeID)
+    * [密码](#SectionTypePassword)
+  * [国际化](#localization)
+* [模型定义](Entity)
+* [账户接口](Account)
+* [帖子接口](Topic)
+* [用户接口](User)
+* [其他接口](Others)
+
+## <a name="api-root"></a>地址
+
 * 正式服务器地址： <https://api.example.com>
 * 测试服务器地址： <https://api.demo.example.com>
 
 <!-- 以下是接口概述 -->
 
-## 格式与编码
+## <a name="content-type"></a>格式与编码
 
 如非特殊说明，请求的 HTTP body 需格式化为 json 格式，并标记 `Content-Type` 为 `application/json`。
 
@@ -20,7 +41,7 @@
 
 内容的编码方式均为 UTF-8（无 BOM）。
 
-## 鉴权
+## <a name="authorization"></a>鉴权
 
 接口请求时需要客户端在 HTTP header 中通过 `Authorization` 字段带上 token，格式为：
 
@@ -28,7 +49,7 @@
 
 声明**无需权限验证**的接口不需要带 token。
 
-## 响应
+## <a name="response"></a>响应
 
 请求成功时，响应 HTTP 状态码为 2xx，返回的内容包在 data 字段里，例如：
 
@@ -110,7 +131,7 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 
 <!-- 注意：服务器接收到的用户密码虽然是处理过的非明文，但也不可直接存，应使用 bcrypt、scrypt 或更安全的算法进行处理保存 -->
 
-## 国际化
+## <a name="localization"></a>国际化
 
 <!-- 如果有国际化需要的话 -->
 

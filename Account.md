@@ -1,6 +1,9 @@
 # 账号相关
 
 <!-- markdownlint-disable MD033 inline html -->
+
+[< Back](Home)
+
 <!-- 本页基本是项目间互通的，改改应该就行 -->
 
 ## <a name="top"></a>目录
@@ -245,6 +248,8 @@
 * 1010 刚刚发送，请用户稍后再试
 * 1011 触发频次限制
 
+[:up:](#top)
+
 ### <a name="OTACVerify"></a>重置密码前身份验证
 
 > POST /account/otac/verify
@@ -267,6 +272,8 @@
 
 * oc_token，字符串，一次使用的验证令牌（One-time authorization code）
 
+[:up:](#top)
+
 ### <a name="PasswordReset"></a>找回密码
 
 > PUT /account/password/reset
@@ -278,6 +285,8 @@
 
 返回[成功或失败](Home#response_success)
 
+[:up:](#top)
+
 ### <a name="PasswordChange"></a>修改密码
 
 > PUT /account/password
@@ -288,3 +297,5 @@
 * old_password，[处理过的密码字符串](Home#SectionTypePassword)，之前的密码
 
 返回[成功或失败](Home#response_success)
+
+[:up:](#top)
