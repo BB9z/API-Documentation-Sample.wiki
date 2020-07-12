@@ -34,7 +34,7 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
+* mobile, 字符串，手机号码
 
 返回[成功或失败](Home#response_success)
 
@@ -51,8 +51,8 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
-* code，字符串，验证码
+* mobile, 字符串，手机号码
+* code, 字符串，验证码
 
 返回：
 
@@ -64,9 +64,9 @@
 }
 ```
 
-* info，[用户信息](Entity#AccountEntity)
-* is_new，布尔值，是否是新注册用户
-* token，字符串，认证令牌
+* info, [用户信息](Entity#AccountEntity)
+* is_new, 布尔值，是否是新注册用户
+* token, 字符串，认证令牌
 
 [:up:](#top)
 
@@ -76,7 +76,7 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
+* mobile, 字符串，手机号码
 
 返回[成功或失败](Home#response_success)
 
@@ -88,8 +88,8 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
-* code，字符串，短信验证码
+* mobile, 字符串，手机号码
+* code, 字符串，短信验证码
 
 返回：
 
@@ -100,8 +100,8 @@
 }
 ```
 
-* info，[用户信息](Entity#AccountEntity)
-* token，字符串，认证令牌
+* info, [用户信息](Entity#AccountEntity)
+* token, 字符串，认证令牌
 
 错误码：
 
@@ -116,8 +116,8 @@
 
 无需权限验证，参数：
 
-* name，字符串，邮箱/手机号/用户名
-* password，[处理过的密码字符串](Home#SectionTypePassword)，用户密码
+* name, 字符串，邮箱/手机号/用户名
+* password, [处理过的密码字符串](Home#SectionTypePassword)，用户密码
 
 返回：
 
@@ -128,8 +128,8 @@
 }
 ```
 
-* info，[用户信息](Entity#AccountEntity)
-* token，字符串，认证令牌
+* info, [用户信息](Entity#AccountEntity)
+* token, 字符串，认证令牌
 
 错误码：
 
@@ -144,8 +144,8 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
-* email，字符串，注册邮箱
+* mobile, 字符串，手机号码
+* email, 字符串，注册邮箱
 
 手机号、邮箱有一个即可。
 
@@ -163,12 +163,12 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
-* email，字符串，注册邮箱
-* code，字符串，短信验证码
-* password，[处理过的密码字符串](Home#SectionTypePassword)，密码，长度至少 8 位
-* name，字符串，昵称
-* sex，整型 0-2，0 男，1 女，2 保密
+* mobile, 字符串，手机号码
+* email, 字符串，注册邮箱
+* code, 字符串，短信验证码
+* password, [处理过的密码字符串](Home#SectionTypePassword)，密码，长度至少 8 位
+* name, 字符串，昵称
+* sex, 整型 0-2，0 男，1 女，2 保密
 
 手机号、邮箱有一个即可。
 
@@ -182,9 +182,9 @@
 }
 ```
 
-* info，[用户信息](Entity#AccountEntity)
-* is_new，布尔值，是否是新注册用户
-* token，字符串，认证令牌
+* info, [用户信息](Entity#AccountEntity)
+* is_new, 布尔值，是否是新注册用户
+* token, 字符串，认证令牌
 
 错误码：
 
@@ -236,8 +236,8 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
-* email，字符串，注册邮箱
+* mobile, 字符串，手机号码
+* email, 字符串，注册邮箱
 
 手机号、邮箱有一个即可。
 
@@ -256,9 +256,9 @@
 
 无需权限验证，参数：
 
-* mobile，字符串，手机号码
-* email，字符串，注册邮箱
-* code，字符串，验证码
+* mobile, 字符串，手机号码
+* email, 字符串，注册邮箱
+* code, 字符串，验证码
 
 手机号、邮箱有一个即可。
 
@@ -270,7 +270,7 @@
 }
 ```
 
-* oc_token，字符串，一次使用的验证令牌（One-time authorization code）
+* oc_token, 字符串，一次使用的验证令牌（One-time authorization code）
 
 [:up:](#top)
 
@@ -280,8 +280,8 @@
 
 无需权限验证，参数：
 
-* ot_token，字符串，一次使用的验证令牌
-* password，[处理过的密码字符串](Home#SectionTypePassword)，新密码
+* ot_token, 字符串，一次使用的验证令牌
+* password, [处理过的密码字符串](Home#SectionTypePassword)，新密码
 
 返回[成功或失败](Home#response_success)
 
@@ -293,8 +293,8 @@
 
 参数：
 
-* password，[处理过的密码字符串](Home#SectionTypePassword)，新密码
-* old_password，[处理过的密码字符串](Home#SectionTypePassword)，之前的密码
+* password, [处理过的密码字符串](Home#SectionTypePassword)，新密码
+* old_password, [处理过的密码字符串](Home#SectionTypePassword)，之前的密码
 
 返回[成功或失败](Home#response_success)
 

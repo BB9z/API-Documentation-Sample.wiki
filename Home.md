@@ -31,7 +31,7 @@
 * 正式服务器地址： <https://api.example.com>
 * 测试服务器地址： <https://api.demo.example.com>
 
-<!-- 以下是接口概述 -->
+[:up:](#top)
 
 ## <a name="content-type"></a>格式与编码
 
@@ -41,6 +41,8 @@
 
 内容的编码方式均为 UTF-8（无 BOM）。
 
+[:up:](#top)
+
 ## <a name="authorization"></a>鉴权
 
 接口请求时需要客户端在 HTTP header 中通过 `Authorization` 字段带上 token，格式为：
@@ -48,6 +50,8 @@
 > Authorization: ___token___
 
 声明**无需权限验证**的接口不需要带 token。
+
+[:up:](#top)
 
 ## <a name="response"></a>响应
 
@@ -91,6 +95,8 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 
 * 1003，token 无效，需要用户重新登入
 
+[:up:](#top)
+
 ### <a name="response_success"></a>响应：成功或失败
 
 <!-- 这样的接口可能有多个，你可以添加一个链接过来，免于重复说明 -->
@@ -111,6 +117,8 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 注意：请求的分页参数需通过 URL 参数传递，不能在 body 中。
 <!-- 一般分页的都是 GET 请求，可以不注这段。如果确实需要用 POST 在 body 中用 JSON 把参数传进来，请标记参数类型是整型还是字符串 -->
 
+[:up:](#top)
+
 ## <a name="SectionDataType"></a>特殊数据的格式
 
 ### <a name="SectionTypeDate"></a>日期
@@ -119,17 +127,23 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 
 <!-- 日期一般还可以是毫秒时间戳（长整型）、UNIX 时间戳（推荐用浮点）或其他字符串，如 "2018-08-04 09:43:02"，但须注明使用时区 -->
 
+[:up:](#top)
+
 ### <a name="SectionTypeID"></a>ID 编号
 
 对于整型 ID，App 中注意要使用长整型（64位或更高）解析、保存。
 
+[:up:](#top)
+
 ### <a name="SectionTypePassword"></a>密码
 
-<!-- 强烈不建议明文传密码，如果确实需要，请删除这段及链接到此处的链接 -->
+> 强烈不建议明文传密码，如果确实需要，请删除这段及链接到此处的链接
 
 前端发送密码时需要对字段内容进行特殊处理，处理方式为 `sha512("原始内容"+"全局盐")`。
 
-<!-- 注意：服务器接收到的用户密码虽然是处理过的非明文，但也不可直接存，应使用 bcrypt、scrypt 或更安全的算法进行处理保存 -->
+> 注意：服务器接收到的用户密码虽然是处理过的非明文，但也不可直接存，应使用 bcrypt、scrypt 或更安全的算法进行处理保存
+
+[:up:](#top)
 
 ## <a name="localization"></a>国际化
 
@@ -140,3 +154,5 @@ code 建议 1000 起，以便与 HTTP 状态码区分。
 > **举例**
 >
 > Accept-Language: en-US;q=1,zh-hans-US;q=0.9
+
+[:up:](#top)

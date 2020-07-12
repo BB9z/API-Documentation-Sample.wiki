@@ -6,12 +6,19 @@
 
 ## <a name="top"></a>目录
 
-* [推荐的帖子列表](#TopicListRecommended)
-* [我的帖子列表](#TopicListMine)
-* [用户的帖子列表](#TopicListUser)
-* [帖子详情](#TopicDetail)
-* [点赞帖子](#TopicLikedAdd)
-* [取消帖子点赞](#TopicLikedRemove)
+* [帖子列表](SectionList)
+  * [推荐的帖子列表](#TopicListRecommended)
+  * [我的帖子列表](#TopicListMine)
+  * [用户的帖子列表](#TopicListUser)
+* [帖子操作](SectionDetail)
+  * [帖子详情](#TopicDetail)
+  * [点赞帖子](#TopicLikedAdd)
+  * [取消帖子点赞](#TopicLikedRemove)
+* [帖子评论](SectionComment)
+  * [帖子的评论列表](#CommentListTopic)
+  * [创建评论](#CommentCreate)
+
+## <a name="SectionList"></a>帖子列表
 
 ### <a name="TopicListRecommended"></a>推荐的帖子列表
 
@@ -39,11 +46,13 @@
 
 支持[分页参数](Home#page)，分页大小最大为 50。其他参数：
 
-* user_id，用户 ID
+* user_id, 用户 ID
 
 返回[[Entity#TopicEntity]]数组
 
 [:up:](#top)
+
+## <a name="SectionDetail"></a>帖子操作
 
 ### <a name="TopicDetail"></a>帖子详情
 
@@ -51,7 +60,7 @@
 
 参数：
 
-* topic_id，帖子的 ID
+* topic_id, 帖子的 ID
 
 返回[[Entity#TopicEntity]]
 
@@ -63,7 +72,7 @@
 
 参数：
 
-* topic_id，帖子的 ID
+* topic_id, 帖子的 ID
 
 返回[成功或失败](Home#response_success)
 
@@ -75,8 +84,38 @@
 
 参数：
 
-* topic_id，帖子的 ID
+* topic_id, 帖子的 ID
 
 返回[成功或失败](Home#response_success)
+
+[:up:](#top)
+
+## <a name="SectionComment"></a>帖子评论
+
+### <a name="CommentListTopic"></a>帖子的评论列表
+
+> GET /topics/{topoc_id}/comments
+
+支持[分页参数](Home#page)，分页大小最大为 50。其他参数：
+
+* topoc_id, 帖子 ID
+
+返回[[Entity#TopicEntity]]数组
+
+[:up:](#top)
+
+### <a name="CommentCreate"></a>创建评论
+
+> POST /comment
+
+参数：
+
+* topoc_id, 可选，帖子 ID
+* comment_id, 可选，评论 ID
+* content, 评论内容
+
+topoc_id 或 comment_id 至少有一个
+
+返回创建好的[[Entity#CommentEntity]]
 
 [:up:](#top)
