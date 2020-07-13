@@ -61,17 +61,18 @@
 {
   "code": 0,
   "data": {
-    "id": "1",
-    "goods_id": "1",
-    "goods_name": "跑鞋",
-    "goods_inventory": 1000,
-    "add_time": "2016-01-23T14:28:04Z",
-    "goods_describe": "New Balance 余文乐同款",
-    "goods_tag": "顺分包邮,s明星同款",
-    "goods_price": 260,
-    "goods_sales": 150,
-    "goods_models": [SKUEntity],
-    "goods_cover": ImageEntity
+    "id": "TP4bl6sJQ-ndMYZHpAxuLTsSw-GcQRpVET0a69nA",
+    "title": "Updated for Swift 5.3",
+    "content": "Added information about multiple trailing closures to the Trailing Closures section.\nAdded information about synthesized implementations of Comparable for enumerations to the Adopting a Protocol Using a Synthesized Implementation section.",
+    "author": {
+      "id": "UAnOiIAvB1keXOBFfvUezgIQ",
+      "name": "演示用户"
+    },
+    "create_time": "2020-06-22T10:00:00Z",
+    "status": [],
+    "allow_operations": ["comment", "edit"],
+    "comment_count": 0,
+    "like_count": 0
   }
 }
 ```
