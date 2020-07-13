@@ -94,13 +94,13 @@
 
 ### <a name="CommentListTopic"></a>帖子的评论列表
 
-> GET /topics/{topoc_id}/comments
+> GET /topics/{topic_id}/comments
 
 支持[分页参数](Home#page)，分页大小最大为 50。其他参数：
 
-* topoc_id, 帖子 ID
+* topic_id, 帖子 ID
 
-返回[[Entity#TopicEntity]]数组
+返回[[Entity#CommentEntity]]数组
 
 [:up:](#top)
 
@@ -110,11 +110,11 @@
 
 参数：
 
-* topoc_id, 可选，帖子 ID
+* topic_id, 可选，帖子 ID
 * comment_id, 可选，评论 ID
 * content, 评论内容
 
-topoc_id 或 comment_id 至少有一个
+topic_id 或 comment_id 至少有一个
 
 返回创建好的[[Entity#CommentEntity]]
 
